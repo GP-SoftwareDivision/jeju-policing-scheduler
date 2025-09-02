@@ -1,0 +1,21 @@
+version: '2.1'
+
+services:
+  scheduler:
+#    build:
+#      context: .
+#      dockerfile: Dockerfile
+    image: scheduler:0.2
+    hostname: scheduler
+    container_name: scheduler
+    restart: always
+    volumes:
+      - /home/scheduler/src/main/resources:/app/config
+    ports:
+      - "8011:8011"
+    networks:
+      - myNetwork
+
+networks:
+  myNetwork:
+    driver: bridge
